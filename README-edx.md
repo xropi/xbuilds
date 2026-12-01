@@ -37,7 +37,13 @@ Features
   Right goes into one. Type a name to jump to it.
 - Markdown preview: a `.md` file opens with its rendered form on the
   right, updated as you type and scrolled along with the text. Alt+M,
-  or View menu → Rendered Markdown beside, shows and hides it.
+  or View menu → Rendered Markdown beside, shows and hides it. Click
+  the preview (or Alt+End) to scroll it with Up/Down, PgUp/PgDn,
+  Home/End, the wheel or a middle-drag; the text follows it.
+  Left/Right pan long code lines and wide tables. Esc gives the keys
+  back to the text. In the viewer the preview has the keys from the
+  start. Typing there starts a search: the matches are marked in the
+  preview too, and it scrolls to the current one.
 - Everything works from the keyboard. The mouse is optional but fully
       supported: click, drag to select, double-click for a word, wheel to
       scroll, middle-drag to pan, right-click to copy the selection (or to
@@ -125,6 +131,10 @@ edx a.cpp b.h                # two files, one tab each
 edx main.cpp:34              # open at line 34
 edx --viewer log.txt         # read-only
 ```
+
+In the viewer, just type to search: the find box opens with the typed
+text and jumps to the first match. Enter or Esc closes it; F3 and
+Shift+F3 step on.
 
 ---
 

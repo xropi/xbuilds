@@ -219,7 +219,7 @@ text.
 | Back to the panels                                                           | `Esc`, `Alt+Shift+Up`                                |
 | Swap to the other panel                                                      | `Tab`; `Shift+Tab` or ``Alt+Shift+` `` from anywhere |
 | From an empty prompt: swap the linked panel and focus it                     | `Tab`                                                |
-| Drive menu for the left / right panel (`Enter`: the other panel's directory) | `Alt+F1` / `Alt+F2`                                  |
+| Drive menu for the left / right panel (`Enter`: the other panel's directory) | `Alt+F1` / `Alt+F2`, or click the panel's top row    |
 | Panels off — console takes the whole screen                                  | `Ctrl+Backspace`                                     |
 | Panels one row taller / shorter                                              | `Alt+PgDn` / `Alt+PgUp`                              |
 | Resize by mouse                                                              | drag the panels' bottom rule                         |
@@ -518,10 +518,13 @@ and `Enter`. `quick_menu.items` in the config lists what the menu shows.
 
 `Idle periods...` lists when you were away in the last 48 hours, newest
 first: start, end and length on each row. `idle_minutes` (default 5) with
-no key and no mouse click, drag or wheel is an idle period. Plain mouse
-moves are not seen. Time in another window counts as idle; with
-`idle_count_unfocused_bool` `0`, losing focus ends a period instead. The
-list is kept in memory only, so it starts empty in each ccx.
+no key and no mouse click, drag or wheel in any ccx is an idle period.
+Plain mouse moves are not seen. Time with no ccx running never counts.
+Time in another window counts as idle; with `idle_count_unfocused_bool`
+`0`, losing focus ends a period instead. Time while the machine slept is
+a period of its own, marked `sleep`. Every ccx writes its events to
+`<config>/wxl/idle/`, so the list survives a restart and is the same in
+every ccx.
 
 `Make executable` gives the marked files (or the one under the cursor)
 execute permission for everyone who may read them: `0640` becomes
