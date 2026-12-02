@@ -39,10 +39,14 @@ Features
   right, updated as you type and scrolled along with the text. Alt+M,
   or View menu → Rendered Markdown beside, shows and hides it. Click
   the preview (or Alt+End) to scroll it with Up/Down, PgUp/PgDn,
-  Home/End, the wheel or a middle-drag; the text follows it.
+  Home/End, the wheel, a middle-drag or its own scrollbar; the text
+  follows it. Its line numbers are the source file's, so they skip
+  the lines the render drops.
   Left/Right pan long code lines and wide tables. Esc gives the keys
-  back to the text. In the viewer the preview has the keys from the
-  start. Typing there starts a search: the matches are marked in the
+  back to the text. In the viewer (`--viewer`) the rendered form fills
+  the screen alone and has the keys; Alt+M there shows the raw text,
+  and `markdown_preview.viewer_shows_source_bool: 1` puts the raw text
+  beside it instead. Typing there starts a search: the matches are marked in the
   preview too, and it scrolls to the current one.
 - Everything works from the keyboard. The mouse is optional but fully
       supported: click, drag to select, double-click for a word, wheel to

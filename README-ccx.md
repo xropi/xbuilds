@@ -103,7 +103,9 @@ install still wins over the system one.
 
 **Start ccx in every new shell** (optional): uncomment the last line of
 `~/.local/share/dev-wxl.sh`. It must stay last, because ccx hosts a shell,
-and nothing below that line runs until ccx exits.
+and nothing below that line runs until ccx exits. A ccx started this way
+closes the terminal when you quit with `Ctrl+D`; `Ctrl+Q` leaves you at
+the shell.
 
 **Uninstall:**
 
