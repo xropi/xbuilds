@@ -344,12 +344,18 @@ point them at your own tools.
 | Search below this directory         | `Ctrl+F` (panel) | `searchx`       |
 | Compare two files                   | `Shift+F2`       | `cpx`           |
 | Compare and sync the two panel dirs | `Shift+F3`       | `syncx`         |
+| Rename the marked entries at once   | `Ctrl+M`         | `mrx`           |
 
 `Shift+F2` picks the pair itself: the two marked files, or the entry under the
 cursor against the other panel's file with the same name.
 
 `Shift+F3` opens syncx on the left and the right panel's directories, like
 Total Commander's "Synchronize dirs". Both panels must be local directories.
+
+`Ctrl+M` opens mrx on the marked entries (or the one under the cursor), like
+Total Commander's Multi-Rename Tool; the panel shows the new names when it
+closes. Ctrl+M needs a terminal with the kitty or win32 key protocol; in the
+Terminator keys it is `Alt+M`.
 
 A search fills the panel with its hits ("panelized"). Then:
 

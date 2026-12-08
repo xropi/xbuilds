@@ -32,7 +32,7 @@ for z in "$here"/*.zip; do
         echo "$app: could not unpack (see above) -- skipped"
     fi
 done
-for app in ccx cpx edx gtx hex searchx syncx trx; do
+for app in ccx cpx edx gtx hex mrx searchx syncx trx; do
     echo "== $app =="
     # Every install.sh ends with the same shell-wiring instruction; only the
     # last app prints it, so it is said once, at the end.
