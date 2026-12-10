@@ -71,7 +71,8 @@ Features
   The programs that make them: `sudo apt-get install plantuml
   librsvg2-bin texlive-latex-base dvipng` (the binary release has this
   in `linux/ext-deps-install.sh`). A block whose program is missing
-  stays text. `markdown_preview.media` holds the commands; a picture
+  or fails stays text, with a line under it that says why.
+  `markdown_preview.media` holds the commands; a picture
   partly scrolled out of the preview shows a note until it is in sight.
 - Everything works from the keyboard. The mouse is optional but fully
       supported: click, drag to select, double-click for a word, wheel to
