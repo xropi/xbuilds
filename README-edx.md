@@ -29,14 +29,14 @@ Features
 - the menu: ctrl+f9, or click the ≡ in the top-left corner
 - **F1** shows every key; **Ctrl+F9** opens the menu.
 - Tabs: open several files at once, one tab each.
-- Panes: View menu → Split right / left / down / up. Panes live inside
+- Panes: View menu → New pane right / left / below / above. Panes live inside
   a tab, as in Windows Terminal: each tab has its own layout. Drag the
   line between two panes to resize them. In a tab with several panes,
   opening a file puts it in the focused pane; otherwise it gets a new tab.
   `Ctrl+Alt+P` / `Ctrl+Alt+N` open a file / a new empty one in a new
   pane instead, cutting the focused pane's longer side in half.
   `Alt+W` / `A` / `S` / `D` move to the pane above / left / below /
-  right. `Ctrl+Alt+W` / `A` / `S` / `D` open a new pane on that side:
+  right; `Alt+Home` / `Alt+End` to the previous / next pane. `Ctrl+Alt+W` / `A` / `S` / `D` open a new pane on that side:
   pick a file, or Enter on "(empty)" for a new empty one.
   `Ctrl+Alt+Shift+W` / `A` / `S` / `D` resize the pane, as in Windows
   Terminal: they move its edge up / left / down / right.
@@ -53,8 +53,7 @@ Features
   right, updated as you type and scrolled along with the text. Every
   pane with a `.md` file has its own. Alt+M, or View menu → Markdown,
   steps the pane through three views: source and render, source only,
-  render only. The last pick is remembered for the next `.md` pane;
-  `markdown_preview.view` sets the first one. Click
+  render only. `markdown_preview.view` sets the first one. Click
   the preview (or Alt+End) to scroll it with Up/Down, PgUp/PgDn,
   Home/End, the wheel, a middle-drag or its own scrollbar; the text
   follows it. Its line numbers are the source file's, so they skip
@@ -82,14 +81,17 @@ Features
 - Search as you type, with case, whole-word, `\n`/`\t` escapes and regex.
 	Past searches are listed as you type.
 - Search and replace, in the whole file or only in the selection.
-- Word completion from the words of the open file.
 - Syntax highlighting for most languages.
 - The other matches of the word under the caret light up, so you see where
 	else it is used.
 - For C and C++: go to a definition, function signatures and member lists,
-	and errors marked while you type (needs clangd, see below).
+	and errors marked while you type (needs clangd, see below). The clangd
+	panel shows the caret row's problems in full.
 - Line markers, bracket matching, move lines up and down.
-- Compare your changes with the last git commit, side by side.
+- Compare your changes with the last git commit, side by side. A strip
+	beside the scrollbar marks the rows added, changed and deleted since.
+- Special characters: tabs, line ends, characters above ASCII and invisible
+	ones can be shown (View menu → Special characters).
 - 24-bit color and animations.
 
 The full list is in [feature-list.md](feature-list.md).
@@ -114,18 +116,15 @@ on the way over, and `sh` does not need it.
 What it installs:
 
 - the `edx` binary into `~/.local/bin`
-- `cppdoc` next to it — the C/C++ lookup tool behind `F4`; it is the same
-  program under a second name
 - a PATH block in `~/.local/share/dev-wxl.sh`
 
-At the end it prints one line. Add it at the **end** of your `~/.bashrc`, so
-`~/.local/bin` is on your PATH:
+At the end it offers to add one line at the **end** of your `~/.bashrc`, so
+`~/.local/bin` is on your PATH (`Enter` means yes). Without a terminal it
+only prints the line:
 
 ```sh
 . "$HOME/.local/share/dev-wxl.sh"
 ```
-
-Nothing writes `~/.bashrc` for you. Adding that line is your step.
 
 Installer options (pass them to `extract.sh`):
 
@@ -218,10 +217,6 @@ The key tables below show the `x` keys. In `wt` these are different:
 | Select to the start / end of the file           | `Ctrl+Shift+Home` / `Ctrl+Shift+End`                      | `Ctrl+Alt+Home` / `Ctrl+Alt+End` |
 | Not bound in `wt` (Windows Terminal takes them) | `Ctrl+Shift+F` for replace, `Ctrl+Insert`, `Shift+Insert` | —                                |
 
-`Alt+Shift+D` (new pane on the right) is bound in `wt` too, but stock
-Windows Terminal takes it for its own "duplicate pane". To use it in
-edx, remove that binding in Windows Terminal's settings.
-
 In `terminator` and `kitty` these differ from `x`:
 
 | What                                  | `x`                                    | `terminator`                       | `kitty`                          |
@@ -235,17 +230,22 @@ In `terminator` and `kitty` these differ from `x`:
 | Next / previous tab                   | `Ctrl+PgDn` / `Ctrl+PgUp`              | `Ctrl+Alt+PgDn` / `Ctrl+Alt+PgUp`  | same as `x`                      |
 | Delete a word left                    | `Ctrl+Backspace`                       | `Alt+Backspace`                    | same as `x`                      |
 | Back / forward after a jump           | `Alt+Backspace` / `Ctrl+Alt+Backspace` | `Ctrl+Alt+Left` / `Ctrl+Alt+Right` | same as `x`                      |
-| List what fits at the caret           | `Ctrl+Shift+Enter`                     | —                                  | `Ctrl+Alt+Enter`                 |
+| Signature of the call                 | `Ctrl+Enter`                           | `Alt+Enter`                        | same as `x`                      |
+| List what fits at the caret           | `Ctrl+Shift+Enter`                     | `Ctrl+Space`                       | `Ctrl+Alt+Enter`                 |
+| To the bracket one level out          | `Ctrl+[`                               | `Ctrl+Alt+]`                       | same as `x`                      |
+| Viewer: auto-refresh on / off         | `Ctrl+Shift+R`                         | `Ctrl+Alt+R`                       | `Ctrl+Alt+R`                     |
 | Not bound                             | —                                      | `Shift+Insert`                     | `Shift+Insert`                   |
 
 Terminator sends keys the old way, without modifier details, so a few
-keys cannot reach edx there: `Ctrl+Enter` and `Ctrl+Shift+Enter` (the
-code hints) and `Ctrl+Alt+Shift+R` (re-read the config; also in the
-File menu). `Ctrl+Alt+Shift+W` / `A` / `S` / `D` (resize a pane) are
-not bound there; the mode menu's pane resize (`Ctrl+\`, then `S`) and
-the View menu's Pane wider / narrower / taller / shorter remain.
-Nor are `Ctrl+Alt+W` / `A` (a new pane above / left), which Terminator
-keeps for its titles; the View menu's splits remain.
+keys cannot reach edx there and are not bound. Each has another way in:
+
+- re-read the config (`Ctrl+Alt+Shift+R`): the File menu;
+- the folder panel and the clangd panel (`Ctrl+Alt+\`` and
+  `Ctrl+Alt+Shift+\``): the View menu;
+- resize a pane (`Ctrl+Alt+Shift+W` / `A` / `S` / `D`): the mode menu's
+  pane resize (`Ctrl+\`, then `S`), or the View menu's Pane edge rows;
+- a new pane above / left (`Ctrl+Alt+W` / `A`, which Terminator keeps
+  for its titles): the View menu.
 
 ---
 
@@ -257,28 +257,32 @@ text.
 
 ## Files and tabs
 
-| What                                          | Key                                     |
-| --------------------------------------------- | --------------------------------------- |
-| Save (asks for a name when there is none)     | `Ctrl+S`                                |
-| Save all tabs                                 | `Alt+Shift+S`                           |
-| Open a file (a ccx-style file panel)          | `Ctrl+O`                                |
-| New empty tab                                 | `Ctrl+N`                                |
-| Open a file in a new pane                     | `Ctrl+Alt+P`                            |
-| New empty pane                                | `Ctrl+Alt+N`                            |
-| Close this pane (its last pane: the tab)      | `Ctrl+W`                                |
-| Close all tabs, leaving one empty tab         | File menu                               |
-| Next / previous tab                           | `Ctrl+PgDn` / `Ctrl+PgUp`               |
-| Tab 1 to 9                                    | `Alt+1` .. `Alt+9`                      |
-| Reload the file from disk                     | `Ctrl+R`                                |
-| Quit (asks about each unsaved tab)            | `Ctrl+Q`, click the red `X` top right   |
-| The menu: File / Edit / Code / View           | `Ctrl+F9`, or `Alt+F` / `E` / `C` / `V` |
-| New pane above / left / below / right         | `Ctrl+Alt+W` / `A` / `S` / `D`          |
-| Pane above / left / below / right             | `Alt+W` / `A` / `S` / `D`               |
-| Move the pane's edge up / left / down / right | `Ctrl+Alt+Shift+W` / `A` / `S` / `D`    |
-| Zoom a pane: it fills the tab, and back       | `Alt+Z`                                 |
-| Mode menu: pane activation / pane resize      | `Ctrl+\`, then `A` / `S`                |
-| Open a recent file: new pane (Enter) or tab   | File menu, its digit, then `P` / `T`    |
-| Re-read `config.yml` without restarting       | `Ctrl+Alt+Shift+R`                      |
+| What                                                         | Key                                   |
+| ------------------------------------------------------------ | ------------------------------------- |
+| Save (asks for a name when there is none)                    | `Ctrl+S`                              |
+| Save all tabs                                                | `Alt+Shift+S`                         |
+| Open a file (a ccx-style file panel)                         | `Ctrl+O`                              |
+| New empty tab                                                | `Ctrl+N`                              |
+| Open a file in a new pane                                    | `Ctrl+Alt+P`                          |
+| New empty pane                                               | `Ctrl+Alt+N`                          |
+| Close this pane (its last pane: the tab)                     | `Ctrl+W`                              |
+| Close all tabs, leaving one empty tab                        | File menu                             |
+| Next / previous tab                                          | `Ctrl+PgDn` / `Ctrl+PgUp`             |
+| Tab 1 to 9                                                   | `Alt+1` .. `Alt+9`                    |
+| A tab: click / middle-click (close) / right-click (its path) | mouse                                 |
+| Reload the file from disk                                    | `Ctrl+R`                              |
+| Quit (asks about each unsaved tab)                           | `Ctrl+Q`, click the red `X` top right |
+| The menu: File / Edit / Code / View                          | `Ctrl+F9`, or `Alt+F` / `E` / `C`     |
+| New pane above / left / below / right                        | `Ctrl+Alt+W` / `A` / `S` / `D`        |
+| Pane above / left / below / right                            | `Alt+W` / `A` / `S` / `D`             |
+| Previous / next pane                                         | `Alt+Home` / `Alt+End`                |
+| Move the pane's edge up / left / down / right                | `Ctrl+Alt+Shift+W` / `A` / `S` / `D`  |
+| Zoom a pane: it fills the tab, and back                      | `Alt+Z`                               |
+| Mode menu: pane activation / pane resize                     | `Ctrl+\`, then `A` / `S`              |
+| Open a recent file: new pane (Enter) or tab                  | File menu, its digit, then `P` / `T`  |
+| Forget a recent file                                         | File menu, on its row: `Del`          |
+| Folder panel: show / hide                                    | ``Ctrl+Alt+` ``                       |
+| Re-read `config.yml` without restarting                      | `Ctrl+Alt+Shift+R`                    |
 
 **Esc twice quits.** `Esc` first drops what is active: extra carets, then
 the selection, then the search highlight. When nothing is left, one more
@@ -293,11 +297,14 @@ time quits. Any other key cancels it.
 | Line start / end                                          | `Home` / `End`                         |
 | Document start / end                                      | `Ctrl+Home` / `Ctrl+End`               |
 | Jump to the matching bracket                              | `Ctrl+]`                               |
+| Jump to the bracket one level out                         | `Ctrl+[`                               |
 | Back / forward to where a jump started (`F4`, `F3`, `F2`) | `Alt+Backspace` / `Ctrl+Alt+Backspace` |
 | Scroll without moving the caret                           | `Ctrl+Up` / `Ctrl+Down`, wheel         |
-| Scroll sideways                                           | `Ctrl`+wheel (`hscroll_wheel`)         |
+| Scroll sideways                                           | `Ctrl`+wheel or `Alt`+wheel            |
+| Pan by dragging                                           | middle drag (`pan_button`)             |
 | Wrap long lines on / off                                  | `Alt+Shift+W`                          |
-| Big clock in the corner on / off                          | `Ctrl+T`                               |
+| Big clock in the corner on / off                          | `Ctrl+T`, ``Ctrl+` ``                  |
+| Special characters: blinking on / off                     | `Alt+B`                                |
 
 ## Selecting and editing
 
@@ -314,7 +321,8 @@ time quits. Any other key cancels it.
 | Delete a word before / after the caret            | `Ctrl+Backspace` / `Ctrl+Del`       |
 | Toggle upper / lower case (selection or word)     | `Ctrl+U`                            |
 | Toggle snake_case / camelCase (selection or word) | `Alt+U`                             |
-| Insert / overwrite mode                           | `Ins`                               |
+| Insert / overwrite mode (the caret turns red)     | `Ins`                               |
+| Sort, to ASCII, fix the indent, LF / CRLF         | Edit menu → Text                    |
 | Carets: stack up / down (back to undo)            | `Alt+Shift+Up` / `Alt+Shift+Down`   |
 
 ## Clipboard
@@ -347,32 +355,32 @@ Copy also reaches the system clipboard, through your terminal.
 
 The search options are remembered between sessions.
 
-## Completion and code
+## Markers and git
 
 | What                                      | Key               |
 | ----------------------------------------- | ----------------- |
-| Complete the word before the caret        | `Ctrl+Space`      |
-| Next / previous candidate                 | `Down` / `Up`     |
 | Mark / unmark this line                   | `Ctrl+F2`         |
 | Next / previous marked line               | `F2` / `Shift+F2` |
 | Compare with the last git commit (in cpx) | `F6`              |
 
-Completion offers the words of the open file.
-
 **C and C++ only** (needs clangd):
 
-| What                                            | Key                |
-| ----------------------------------------------- | ------------------ |
-| Go to where the name is defined (in a tab)      | `F4`               |
-| The signature of the call around the caret      | `Ctrl+Enter`       |
-| What fits here — members after `.` / `->`, etc. | `Ctrl+Shift+Enter` |
-| Check the file and mark its errors              | `Ctrl+Shift+F4`    |
+| What                                              | Key                   |
+| ------------------------------------------------- | --------------------- |
+| Go to where the name is defined                   | `F4`                  |
+| Look up the name: the doc tool's answer, in a box | `Shift+F4`            |
+| Insert a struct's fields below the line           | `Ctrl+F4`             |
+| The signature of the call around the caret        | `Ctrl+Enter`          |
+| What fits here — members after `.` / `->`, etc.   | `Ctrl+Shift+Enter`    |
+| Check the file and mark its errors                | `Ctrl+Shift+F4`       |
+| The clangd panel: the row's problems in full      | ``Ctrl+Alt+Shift+` `` |
 
-Errors are also marked by themselves, a second after you stop typing.
+Errors are also marked by themselves when you stop typing. The hint box
+also opens by itself after `.`, `->`, `::`, `(` and `{`.
 
 clangd needs a `compile_commands.json` to know how your project is built.
-Name it on the command line with `-c PATH`, or once for all files with
-`doc.compile_commands` in the config. Without either, edx searches for it:
+Name it once for all files with `doc.compile_commands` in the config.
+Without it, edx searches for it:
 2 folders deep below the file's folder, then below each parent folder, up to
 the folder holding `.git`. `doc.search_depth` and `doc.top_level_markers`
 change the depth and where it stops.
@@ -418,34 +426,30 @@ The file is YAML. `#` starts a comment, and most values need no quotes:
 ```
 
 A value with `#`, `:`, `,` or brackets in it needs quotes (`"#202020"`).
-An old `config.json` is converted to `config.yml` on start, and edx
-asks: keep the `.json` file, delete it, or Esc to ask again next start.
 
 Some settings worth knowing:
 
-| Setting                         | Default          | What it does                                                                  |
-| ------------------------------- | ---------------- | ----------------------------------------------------------------------------- |
-| `tab_width`                     | `4`              | used when the file's own indent does not tell                                 |
-| `tab_use_spaces_bool`           | `1`              | `Tab` inserts spaces; `0` = a tab character                                   |
-| `auto_indent_bool`              | `1`              | a new line keeps the indent of the one above                                  |
-| `wrap_bool`                     | `0`              | wrap long lines                                                               |
-| `mouse_bool`                    | `1`              | mouse support; `0` gives selection back to the terminal                       |
-| `scroll_speed`                  | `3`              | lines per wheel notch                                                         |
-| `hscroll_wheel`                 | `"ctrl"`         | modifier that makes the wheel scroll sideways: `ctrl`, `alt`, `shift`, `none` |
-| `highlight_bool`                | `1`              | syntax highlighting                                                           |
-| `highlight_fallback`            | `"cpp"`          | language when neither the file name nor the text tells; `""` = plain text     |
-| `highlight_word_at_cursor_bool` | `1`              | light up the other matches of the word at the caret                           |
-| `confirm_quit_bool`             | `1`              | ask before quitting with unsaved changes                                      |
-| `collapse_quits_bool`           | `1`              | `Esc` twice quits; `0` = `Esc` never quits                                    |
-| `cursor_style`                  | `blinking_block` | also `steady_block`, and others in the example file                           |
-| `cursor_color`                  | `#ffffff`        | caret color                                                                   |
-| `big_clock_bool`                | `1`              | the big clock                                                                 |
-| `big_clock_format`              | `%H:%M:%S`       | its format                                                                    |
-| `show_clock_bool`               | `1`              | the small clock in the bottom-right corner                                    |
-| `show_date_bool`                | `0`              | the date beside it                                                            |
+| Setting               | Default    | What it does                                                              |
+| --------------------- | ---------- | ------------------------------------------------------------------------- |
+| `tab_width`           | `4`        | used when the file's own indent does not tell                             |
+| `tab_use_spaces_bool` | `1`        | `Tab` inserts spaces; `0` = a tab character                               |
+| `auto_indent_bool`    | `1`        | a new line keeps the indent of the one above                              |
+| `wrap_bool`           | `0`        | wrap long lines                                                           |
+| `line_numbers_bool`   | `1`        | the line numbers on the left                                              |
+| `scrollbar_bool`      | `1`        | the scrollbar on the right                                                |
+| `mouse_bool`          | `1`        | mouse support; `0` gives selection back to the terminal                   |
+| `scroll_lines`        | `3`        | lines per wheel step                                                      |
+| `syntax_bool`         | `1`        | syntax highlighting                                                       |
+| `fallback_language`   | `""`       | language when neither the file name nor the text tells; `""` = plain text |
+| `confirm_quit_bool`   | `1`        | ask before quitting with unsaved changes                                  |
+| `collapse_quits_bool` | `1`        | `Esc` twice quits; `0` = `Esc` never quits                                |
+| `soft_cursor_bool`    | `1`        | edx draws the caret itself; `0` = the terminal's cursor (`cursor_style`)  |
+| `big_clock_bool`      | `1`        | the big clock                                                             |
+| `big_clock_format`    | `%H:%M:%S` | its format                                                                |
 
-Wrap, the clocks, the search options and the recent files are saved to
-`state.yml` when you change them, and win over the config file next time.
+Wrap, the big clock, the search options and past searches, the viewer's
+auto-refresh and the recent files are saved to `state.yml` when you
+change them, and win over the config file next time.
 
 # Command line
 
@@ -453,15 +457,14 @@ Wrap, the clocks, the search options and the recent files are saved to
 edx FILE[:LINE] ...     # edit files, one tab each
 edx --viewer FILE       # read-only
 edx --search STR FILE   # start on the first match of STR
-edx -c PATH FILE        # the compile_commands.json for C/C++ features
-edx --config PATH       # use this config file
+                        #   --search-case, --search-word,
+                        #   --search-mode normal|extended|regex
+edx --config PATH       # read this config file too
 edx --no-config         # shipped defaults only
-edx --defaults x        # the x or wt defaults, for this run
-edx --no-mouse          # leave the mouse to the terminal
+edx --defaults x        # a set of defaults, for this run
 edx --demo-keys         # show each key and mouse click, for recordings
 edx --keys              # report every binding
 edx --cheatsheet        # the F1 sheet as plain text
-edx --keyscan           # see what your terminal sends
 edx --version           # the commit this build came from
 ```
 

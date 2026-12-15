@@ -76,7 +76,8 @@ What it installs:
 - the `ccx` shell function and its files into `~/.local/share/ccx/`
 - ccx's block in `~/.local/share/dev-wxl.sh`
 
-At the end it prints one line. Add it at the **end** of your `~/.bashrc`:
+At the end it offers to add one line at the **end** of your `~/.bashrc`
+(`Enter` means yes). Without a terminal it only prints the line:
 
 ```sh
 . "$HOME/.local/share/dev-wxl.sh"
@@ -85,8 +86,6 @@ At the end it prints one line. Add it at the **end** of your `~/.bashrc`:
 Open a new shell, then type `ccx`. It has to be a shell function, because
 only a function can change the directory of the shell you are typing in.
 That is what lets ccx leave you in the panel's directory when you quit.
-
-Nothing writes `~/.bashrc` for you. Adding that line is your step.
 
 Installer options (pass them to `extract.sh`):
 
@@ -181,23 +180,27 @@ The key tables below show the `x` keys. In `wt` these are different:
 
 In `terminator` and `kitty` these differ from `x`:
 
-| What                                      | `x`                                    | `terminator`                                                | `kitty`                                               |
-| ----------------------------------------- | -------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
-| Help                                      | `F1`                                   | `Shift+F1`                                                  | `F1`                                                  |
-| Recall slot 1..4                          | `F9` .. `F12`                          | `Alt+F9` .. `Alt+F12`                                       | same as `x`                                           |
-| Scroll the console a page                 | `Ctrl+PgUp` / `Ctrl+PgDn`              | `Ctrl+Alt+PgUp` / `Ctrl+Alt+PgDn`                           | same as `x`                                           |
-| Panels off / on                           | `Ctrl+Backspace`                       | also `Ctrl+Alt+O`                                           | same as `x`                                           |
-| Go up, from the console                   | also `Shift+Backspace`                 | `Alt+Backspace` only (Shift+Backspace arrives as Backspace) | same as `x`                                           |
-| Show hidden files                         | `Ctrl+Alt+H`                           | `Ctrl+F6`                                                   | same as `x`                                           |
-| Redo on the command line                  | `Ctrl+Shift+Z`                         | `Ctrl+Y`                                                    | `Ctrl+Y`                                              |
-| Select a word (prompt, console selection) | `Ctrl+Shift+Left/Right`                | `Ctrl+Alt+Shift+Left/Right`                                 | `Ctrl+Alt+Shift+Left/Right`                           |
-| Insert file name / full path              | also `Ctrl+Enter` / `Ctrl+Shift+Enter` | `Ctrl+Alt+F` / `Ctrl+Alt+P` only                            | full path: `Ctrl+Alt+P` only                          |
-| Not bound                                 | —                                      | `Shift+Insert`                                              | `Shift+Insert`, `Ctrl+Shift+Home/End`, `Ctrl+Shift+8` |
+| What                                      | `x`                                      | `terminator`                                                | `kitty`                                               |
+| ----------------------------------------- | ---------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
+| Help                                      | `F1`                                     | `Shift+F1`                                                  | `F1`                                                  |
+| Enter a folder or run a file              | `Shift+Enter`                            | `Alt+Enter`                                                 | same as `x`                                           |
+| Count the size of every folder            | `Ctrl+Alt+Enter`, `Ctrl+Alt+Shift+Enter` | `Ctrl+Alt+Space`                                            | same as `x`                                           |
+| The big clock on / off                    | ``Ctrl+` ``                              | `Ctrl+Alt+T`                                                | same as `x`                                           |
+| Rename the marked entries (mrx)           | `Ctrl+M`                                 | `Alt+M`                                                     | same as `x`                                           |
+| Recall slot 1..4                          | `F9` .. `F12`                            | `Alt+F9` .. `Alt+F12`                                       | same as `x`                                           |
+| Scroll the console a page                 | `Ctrl+PgUp` / `Ctrl+PgDn`                | `Ctrl+Alt+PgUp` / `Ctrl+Alt+PgDn`                           | same as `x`                                           |
+| Panels off / on                           | `Ctrl+Backspace`                         | also `Ctrl+Alt+O`                                           | same as `x`                                           |
+| Go up, from the console                   | also `Shift+Backspace`                   | `Alt+Backspace` only (Shift+Backspace arrives as Backspace) | same as `x`                                           |
+| Show hidden files                         | `Ctrl+Alt+H`                             | `Ctrl+F6`                                                   | same as `x`                                           |
+| Redo on the command line                  | `Ctrl+Shift+Z`                           | `Ctrl+Y`                                                    | `Ctrl+Y`                                              |
+| Select a word (prompt, console selection) | `Ctrl+Shift+Left/Right`                  | `Ctrl+Alt+Shift+Left/Right`                                 | `Ctrl+Alt+Shift+Left/Right`                           |
+| Insert file name / full path              | also `Ctrl+Enter` / `Ctrl+Shift+Enter`   | `Ctrl+Alt+F` / `Ctrl+Alt+P` only                            | full path: `Ctrl+Alt+P` only                          |
+| Not bound                                 | —                                        | `Shift+Insert`                                              | `Shift+Insert`, `Ctrl+Shift+Home/End`, `Ctrl+Shift+8` |
 
 Terminator sends keys the old way, without modifier details. So a few
-keys cannot reach ccx there at all: Enter with a modifier (enter or run,
-count all directory sizes, locate in the other panel). Use Enter or
-Right instead.
+keys cannot reach ccx there at all: Enter with a modifier, ``Ctrl+` `` and
+`Ctrl+M` (it arrives as Enter). The `terminator` set gives each of them
+another key, shown in the table above.
 
 `Alt+Shift` and `Ctrl+Shift` also switch the keyboard layout in Windows
 when more than one input language is installed. To stop that: Settings →
@@ -214,18 +217,19 @@ text.
 
 ## Focus and panels
 
-| What                                                                         | Key                                                  |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Focus the left / right panel                                                 | `Alt+1` / `Alt+2`                                    |
-| Focus the console                                                            | `Alt+3`, `Esc`, `Alt+Shift+Down`                     |
-| Back to the panels                                                           | `Esc`, `Alt+Shift+Up`                                |
-| Swap to the other panel                                                      | `Tab`; `Shift+Tab` or ``Alt+Shift+` `` from anywhere |
-| From an empty prompt: swap the linked panel and focus it                     | `Tab`                                                |
-| Drive menu for the left / right panel (`Enter`: the other panel's directory) | `Alt+F1` / `Alt+F2`, or click the panel's top row    |
-| Panels off — console takes the whole screen                                  | `Ctrl+Backspace`                                     |
-| Panels one row taller / shorter                                              | `Alt+PgDn` / `Alt+PgUp`                              |
-| Resize by mouse                                                              | drag the panels' bottom rule                         |
-| Quit (and `cd` the shell to the panel's directory)                           | `Ctrl+Q`, `Ctrl+D`, click the red `X` top right      |
+| What                                                                         | Key                                                              |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Focus the left / right panel                                                 | `Alt+1` / `Alt+2`                                                |
+| Focus the console                                                            | `Alt+3`, `Esc`, `Alt+Shift+Down`                                 |
+| Back to the panels                                                           | `Esc`, `Alt+Shift+Up`                                            |
+| Swap to the other panel                                                      | `Tab`; `Shift+Tab`, ``Alt+` `` or ``Alt+Shift+` `` from anywhere |
+| From an empty prompt: swap the linked panel and focus it                     | `Tab`                                                            |
+| Drive menu for the left / right panel (`Enter`: the other panel's directory) | `Alt+F1` / `Alt+F2`, or click the panel's top row                |
+| Panels off — console takes the whole screen                                  | `Ctrl+Backspace`                                                 |
+| Panels one row taller / shorter                                              | `Alt+PgDn` / `Alt+PgUp`                                          |
+| Resize by mouse                                                              | drag the panels' bottom rule                                     |
+| The big clock on / off                                                       | ``Ctrl+` ``                                                      |
+| Quit (and `cd` the shell to the panel's directory)                           | `Ctrl+Q`, `Ctrl+D`, click the red `X` top right                  |
 
 When you switch panels, the shell follows that panel's directory. So the
 next command you type runs where you are looking. It does not follow while
@@ -252,7 +256,7 @@ them — even in a ccx running in another terminal pane.
 | Enter a folder or run a file, from panel or console                 | `Shift+Enter`                                          |
 | Go up, from the console                                             | `Shift+Backspace`; `Alt+Backspace` at an empty prompt  |
 | Move / go up / enter, from an empty prompt; focus goes to the panel | `Up` / `Down` / `Left` / `Right`                       |
-| Open: run an executable, else view it                               | `Enter`                                                |
+| Open: run a program, else the system's program for the file         | `Enter`                                                |
 | Jump to a name by typing                                            | `Alt+<letter>`, then plain letters                     |
 | Reload both panels                                                  | `Ctrl+R`                                               |
 | Show / hide dotfiles                                                | `Ctrl+Alt+H`                                           |
@@ -276,10 +280,12 @@ ends the jump.
 | What                                         | Key                                      |
 | -------------------------------------------- | ---------------------------------------- |
 | Mark / unmark and step down                  | `Space`, `Ins`                           |
+| Mark a page up / down                        | `Shift+PgUp` / `Shift+PgDn`              |
+| Mark to the first / last entry               | `Shift+Home` / `Shift+End`               |
 | Invert the mark under the pointer            | right-click                              |
 | Give every row crossed the same mark         | right-drag                               |
 | Invert all marks                             | `*`                                      |
-| Mark / unmark every file with this extension | `+` / `-`                                |
+| Mark / unmark every file with this extension | `+` / `-`, `Alt++` / `Alt+-`             |
 | Count the size of every directory shown      | `Ctrl+Alt+Enter`, `Ctrl+Alt+Shift+Enter` |
 
 ## File operations
@@ -367,15 +373,17 @@ A search fills the panel with its hits ("panelized"). Then:
 
 ## Remote panels and archives
 
-| What                                           | Key                           |
-| ---------------------------------------------- | ----------------------------- |
-| Connect the left / right panel (ssh or FTP)    | `Ctrl+F1` / `Ctrl+F2`         |
-| Disconnect it                                  | `Ctrl+Alt+F1` / `Ctrl+Alt+F2` |
-| Enter an archive like a directory              | `Right`, `Enter`              |
-| Leave it                                       | `Left`, `Backspace`           |
+| What                                        | Key                           |
+| ------------------------------------------- | ----------------------------- |
+| Connect the left / right panel (ssh or FTP) | `Ctrl+F1` / `Ctrl+F2`         |
+| Disconnect it                               | `Ctrl+Alt+F1` / `Ctrl+Alt+F2` |
+| Enter an archive like a directory           | `Right`, `Enter`              |
+| Leave it                                    | `Left`, `Backspace`           |
 
-The ssh hosts come from `~/.ssh/config` — names only, so ssh still handles
-users, ports, keys and jump hosts. ccx keeps no ssh host list of its own.
+The connect box is a field: type a host, or pick one from the list under
+it. The ssh hosts come from `~/.ssh/config` — names only, so ssh still
+handles users, ports, keys and jump hosts — plus the hosts you connected
+to before. ssh takes the screen only when it has to ask something.
 
 FTP servers are listed in the same picker as `ftp:<name>`. They come from
 `ftp.servers` in `config.yml`; a key a server leaves out comes from
@@ -438,9 +446,9 @@ so `Ctrl+Up` recalls the command afterwards like any other.
 command line, newest at the bottom; on a typed line `Up` does it too. Only
 entries that contain what you have typed are shown, and typing narrows the
 list further. `Up`/`Down` walk it,
-`PgUp`/`PgDn` move a page, `Enter` puts the selected entry on the command
-line (a second `Enter` runs it), `Del` deletes it from the history, `Esc`
-closes the list. The list is ccx's own
+`PgUp`/`PgDn` move a page, `Enter` runs the selected entry, `Ctrl+Enter`
+puts it on the command line to edit, `Del` deletes it from the history,
+`Esc` closes the list. The list is ccx's own
 history file, `~/.local/share/ccx/ccx-history.txt`, shared by every ccx you
 run: a command run in one terminal is in the next history list of all the
 others. The first run fills it from `~/.bash_history`; a command that starts
@@ -449,15 +457,17 @@ command ran, `[2026-10-15 13:45:12]: `. The list marks the oldest row of
 each hour and of each day with its own colour, and on a list at least
 `console_history_stamp_min_width` columns wide (50) that row shows its time
 (`13:45:12`) or date (`2026-10-15`) on the right. A line from an older file
-has no time and counts as `2026-10-15 00:00:00`. Set
-`console_history_ccx_bool` to `0` to list the shell's own history instead. Without ccx's bash integration (another shell,
-no prompt marks) `Ctrl+Up` is the shell's own Up.
+has no time and counts as `2026-10-15 00:00:00`. Without ccx's bash
+integration (another shell, no prompt marks) `Ctrl+Up` is the shell's own
+Up.
 
-The list also opens by itself when you start typing on an empty command
-line. Then `Enter` runs what you typed, as usual; it takes an entry from the
-list only after you have moved the selection with `Up`/`Down`.
+With `console_history_auto_bool` set to `1`, the list also opens by itself
+when you start typing on an empty command line. Then `Enter` runs what you
+typed, as usual; it takes an entry from the list only after you have moved
+the selection with `Up`/`Down`.
 
-`Ctrl+Space` in the list puts a wildcard on the line, shown as a purple `*`.
+`Ctrl+Space` (or `Ctrl+8`, `Ctrl+Shift+8`) in the list puts a wildcard on
+the line, shown as a purple `*`.
 It stands for any text: `e*ho` finds `echo`. A line with a wildcard is a
 search, so `Enter` does not run it — pick an entry, or delete the `*`.
 Copying it gives a plain `*`.
@@ -490,7 +500,8 @@ type flashes the matches yellow, then they fade to blue. The current match
 is orange, and the box shows which one it is (`2/11`, counted from the
 newest). `Enter` or `F3` go to the next older match, `Shift+Enter` or
 `Shift+F3` to the next newer one; the console scrolls to it. `Esc` closes
-the box. In a panel, `Ctrl+F` is still the `searchx` tool.
+the box, and the matches go with it. In a panel, `Ctrl+F` is still the
+`searchx` tool.
 
 Past find texts are kept, as in edx. A list above the box shows the ones
 that contain what you typed, newest at the bottom. `Up`/`Down` walk it,
@@ -519,8 +530,8 @@ you walked the list; `Del` then deletes it from the history. The next
 
 A selection lights up its other occurrences in the console. Green is the
 same case, olive another case; the brighter plate is a whole word, the
-darker one part of a longer word. The colours are `selmatch*_bg` in
-`colors`.
+darker one part of a longer word. The colours are `echo`,
+`echo_othercase`, `echo_part` and `echo_othercase_part` in `colors`.
 
 The quick menu copies the marked entries (or the one under the cursor) as
 text, in the panel's order: names, full paths, names with details, or full
@@ -529,7 +540,7 @@ columns; sizes are right-aligned with grouped digits, as in the panel.
 Its sort-order item shows the order; picking it steps to the next one
 and keeps the menu open. `Keys for a terminal...` lists the sets of keys
 (`x`, `wt`, `terminator`, `kitty`), marks the one saved and the one in
-use, and switches to the one you pick at once. Pick an item with its number, or with the arrows
+use, and switches to the one you pick at once. Pick an item with its key, or with the arrows
 and `Enter`. `quick_menu.items` in the config lists what the menu shows.
 
 `Idle periods...` lists when you were away in the last 48 hours, newest
@@ -592,7 +603,9 @@ It starts as `{}` and ccx never writes it again. Next to it:
   `kitty-config.yml` — every setting with its shipped value, one file
   per set of defaults. Rewritten on each start, so they are never out of
   date. Copy the lines you want from the file for your terminal.
-- `themes/<name>.yml` — your own color themes.
+- `themes/<name>.yml` — your own color themes. `themes/example-light.yml`
+  is written on every start: copy it to start your own. A theme only
+  changes colours; what it leaves out stays as in `dark`.
 
 Settings for every WXL app at once go in `~/.config/wxl/config.yml`.
 It sits under each app's own `config.yml`: a key there applies to every
@@ -623,47 +636,43 @@ The file is YAML. `#` starts a comment, and most values need no quotes:
 ```
 
 A value with `#`, `:`, `,` or brackets in it needs quotes (`"#202020"`).
-An old `config.json` is converted to `config.yml` on start, and ccx
-asks: keep the `.json` file, delete it, or Esc to ask again next start.
 
 Some settings worth knowing:
 
-| Setting                                 | Default                   | What it does                                                                                                 |
-| --------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `show_hidden_bool`                      | `1`                       | show dotfiles                                                                                                |
-| `theme`                                 | `dark`                    | `dark`, `light`, or a file in `themes/`                                                                      |
-| `splash_bool`                           | `1`                       | the startup animation                                                                                        |
-| `left_start_cwd`, `right_start_cwd`     | `auto`                    | where each panel opens, see below                                                                            |
-| `sort_order`                            | `name`                    | `name`, `ext`, `size`, `mtime`                                                                               |
-| `panel_typing`                          | `console`                 | plain typing in a panel goes to the shell; `jump` makes it jump to a name                                    |
-| `layout.chrome`                         | `minimal`                 | `full` draws a full box around each panel                                                                    |
-| `layout.panel_height_percent`           | `25`                      | how much of the screen the panels take                                                                       |
-| `console_dim_amount`                    | `0.4`                     | how far the console fades while a panel has focus; `0.0` = off                                               |
-| `console_scroll_lines`                  | `1`                       | lines per `PgUp` press                                                                                       |
-| `console_history_rows`                  | `12`                      | most entries the history list shows at once                                                                  |
-| `console_history_ccx_bool`              | `1`                       | the history list is ccx's own history file, shared by every ccx; `0` = ask the shell                         |
-| `console_history_max_entries`           | `10000`                   | most commands ccx's history file keeps                                                                       |
-| `console_history_store_duplicates_bool` | `0`                       | `1` = keep every run of a command, each with its own time; `0` = each command once                           |
-| `console_history_stamp_min_width`       | `50`                      | list width from which the history list's hour and day rows show their time or date                           |
-| `console_history_full_bool`             | `1`                       | with `console_history_ccx_bool` `0`: the list also holds the whole history file; `0` = the shell's list only |
-| `console_history_auto_bool`             | `0`                       | `1` = typing on an empty command line opens the history list; `0` = only `Ctrl+Up` opens it                  |
-| `console_complete_rows`                 | `12`                      | most names the `Tab` file-name list shows at once                                                            |
-| `console_find_flash_hold_seconds`       | `0.08`                    | how long `Ctrl+F`'s matches stay fully lit after each key                                                    |
-| `console_find_flash_fade_seconds`       | `0.6`                     | how long they then take to fade to the match colour                                                          |
-| `console_find_history_size`             | `20`                      | how many past find texts are kept                                                                            |
-| `prompt_history_size`                   | `20`                      | how many past answers each prompt list keeps                                                                 |
-| `panel_denied_flash_hold_seconds`       | `0.15`                    | how long a panel stays fully red after `Enter` on a folder ccx cannot read                                   |
-| `panel_denied_flash_fade_seconds`       | `0.5`                     | how long the red then takes to fade                                                                          |
-| `sound_bool`                            | `1`                       | `0` = no sound when a folder cannot be entered                                                               |
-| `sound_denied`                          | `Windows Exclamation.wav` | the sound then; a bare name is in Windows' `Media` folder                                                    |
-| `console_follow_focus_bool`             | `1`                       | the shell follows the focused panel                                                                          |
-| `swap_escape`                           | `ctrl+o`                  | key that pulls ccx back over a running command                                                               |
-| `clock_time_format`                     | `HH:MM:SS`                | left panel's clock; empty turns it off                                                                       |
-| `clock_date_format`                     | `YYYY-MM-DD`              | right panel's clock; empty turns it off                                                                      |
-| `panel_tools`                           | see above                 | what Shift+F2 / F3 / F4 / Ctrl+F run                                                                         |
-| `user_menu`                             | empty                     | your own commands under F2's `User commands...`                                                              |
-| `idle_minutes`                          | `5`                       | minutes with no key or mouse input that make an idle period (F2's `Idle periods...`)                         |
-| `idle_count_unfocused_bool`             | `1`                       | time in another window counts as idle; `0` = losing focus ends a period                                      |
+| Setting                                 | Default                   | What it does                                                                                |
+| --------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------- |
+| `show_hidden_bool`                      | `1`                       | show dotfiles                                                                               |
+| `theme`                                 | `dark`                    | `dark`, `light`, or a file in `themes/`                                                     |
+| `splash_bool`                           | `1`                       | the startup animation                                                                       |
+| `left_start_cwd`, `right_start_cwd`     | `auto`                    | where each panel opens, see below                                                           |
+| `sort_order`                            | `name`                    | `name`, `ext`, `size`, `mtime`                                                              |
+| `panel_typing`                          | `console`                 | plain typing in a panel goes to the shell; `jump` makes it jump to a name                   |
+| `layout.chrome`                         | `minimal`                 | `full` draws a full box around each panel                                                   |
+| `layout.panel_height_percent`           | `25`                      | how much of the screen the panels take                                                      |
+| `console_dim_amount`                    | `0.4`                     | how far the console fades while a panel has focus; `0.0` = off                              |
+| `console_scroll_lines`                  | `1`                       | lines per `PgUp` press                                                                      |
+| `console_history_rows`                  | `12`                      | most entries the history list shows at once                                                 |
+| `console_history_max_entries`           | `10000`                   | most commands ccx's history file keeps                                                      |
+| `console_history_store_duplicates_bool` | `0`                       | `1` = keep every run of a command, each with its own time; `0` = each command once          |
+| `console_history_stamp_min_width`       | `50`                      | list width from which the history list's hour and day rows show their time or date          |
+| `console_history_auto_bool`             | `0`                       | `1` = typing on an empty command line opens the history list; `0` = only `Ctrl+Up` opens it |
+| `console_complete_rows`                 | `12`                      | most names the `Tab` file-name list shows at once                                           |
+| `console_find_flash_hold_seconds`       | `0.08`                    | how long `Ctrl+F`'s matches stay fully lit after each key                                   |
+| `console_find_flash_fade_seconds`       | `0.6`                     | how long they then take to fade to the match colour                                         |
+| `console_find_history_size`             | `20`                      | how many past find texts are kept                                                           |
+| `prompt_history_size`                   | `20`                      | how many past answers each prompt list keeps                                                |
+| `panel_denied_flash_hold_seconds`       | `0.15`                    | how long a panel stays fully red after `Enter` on a folder ccx cannot read                  |
+| `panel_denied_flash_fade_seconds`       | `0.5`                     | how long the red then takes to fade                                                         |
+| `sound_bool`                            | `1`                       | `0` = no sound when a folder cannot be entered                                              |
+| `sound_denied`                          | `Windows Exclamation.wav` | the sound then; a bare name is in Windows' `Media` folder                                   |
+| `console_follow_focus_bool`             | `1`                       | the shell follows the focused panel                                                         |
+| `swap_escape`                           | `ctrl+o`                  | key that pulls ccx back over a running command                                              |
+| `clock_time_format`                     | `HH:MM:SS`                | left panel's clock; empty turns it off                                                      |
+| `clock_date_format`                     | `YYYY-MM-DD`              | right panel's clock; empty turns it off                                                     |
+| `panel_tools`                           | see above                 | what Shift+F2 / F3 / F4 / Ctrl+F run                                                        |
+| `user_menu`                             | empty                     | your own commands under F2's `User commands...`                                             |
+| `idle_minutes`                          | `5`                       | minutes with no key or mouse input that make an idle period (F2's `Idle periods...`)        |
+| `idle_count_unfocused_bool`             | `1`                       | time in another window counts as idle; `0` = losing focus ends a period                     |
 
 `left_start_cwd` / `right_start_cwd`: `auto` opens the last session's
 directory when the shell started ccx by itself, and the current directory
@@ -678,15 +687,16 @@ file next time.
 ```sh
 ccx                     # normal start
 ccx --cwd DIR           # start both panels here
-ccx --theme light
-ccx --config PATH       # use this config file
+ccx --theme light       # a theme for this run
+ccx --config PATH       # read this config file too
 ccx --no-config         # shipped defaults only
-ccx --defaults x        # the x or wt defaults, for this run
+ccx --defaults x        # a set of defaults, for this run
 ccx --no-splash
+ccx --console-shell zsh # another shell in the console
 ccx --demo-keys         # show each key and mouse click, for recordings
+ccx --trace-input       # log the keys and what goes to the shell
 ccx --keys              # report every binding
 ccx --cheatsheet        # the F1 sheet as plain text
-ccx --keyscan           # see what your terminal sends
 ccx --version           # the commit this build came from
 ```
 
