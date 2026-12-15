@@ -15,29 +15,36 @@ it is `Alt+M`. When mrx closes, ccx shows the new names.
 ## The dialog
 
 ```
-┌ Multi-Rename — 4 items ─────────────────────────────────────────────────┐
-│ Rename mask: file name    Extension      Search & Replace               │
-│ holiday_[C:3]             [E]            Search for:   IMG_             │
-│ [N] [N#-#] [C] [P] [YMD]  [E] [E#-#]     Replace with:                  │
-│                           [ ] Case  [ ] Once  [ ] Ext too  [ ] RegEx    │
-│ Upper/lowercase           Define counter [C]                            │
-│ ‹ lowercase            ›  Start at 1    Step by 1   Digits 1            │
-├ Old name ──────────┬ New name ──────────┬ Size ───┬ Date ───────────────┤
-│IMG_0001.JPG        │holiday_001.jpg     │   3.2 MB│2026-08-01 10:22     │
+┌ Multi-Rename — 4 items ──────────────────────────────────────────────────X
+│ Rename mask: file name    Extension     Search & Replace                 │
+│ holiday_[C:3]             [E]           Search for:   IMG_               │
+│ [N] [N#-#] [C] [P] [YMD]  [E] [E#-#]    Replace with:                    │
+│                           Case [ ]   Once [ ]   Ext too [ ]   RegEx [ ]  │
+│ Upper/lowercase           Define counter [C]                             │
+│ ‹ lowercase            ›  Start at 1        Step by 1      Digits 1      │
+├ Old name ─────────────┬ New name ─────────────┬ Size ───┬ Date ──────────┤
+│IMG_0001.JPG           │holiday_001.jpg        │   3.1 MB│2026-08-01 10:22│
+│IMG_0002.JPG           │holiday_002.jpg        │   3.1 MB│2026-08-01 10:22│
+├──────────────────────────────────────────────────────────────────────────┤
+│  Enter Start!    Alt+U Undo    Esc Close                     4 to rename │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
 
 - **Rename mask** builds the new name, **Extension** the new extension.
   Both take text and placeholders.
 - **Search & Replace** runs on the result, then **Upper/lowercase**.
+  Left / Right steps the case setting; `F4` or a click opens its list.
 - The list shows every new name as you type: green when it changes,
   grey when not, red when it cannot be used (the status row says why).
 - **Start!** (Enter) renames. It refuses while any row is red.
 - **Undo** (Alt+U) puts the last rename back — also after mrx was
   closed.
-- **Close** (Esc).
+- **Close** (Esc, Ctrl+Q).
 
-`Tab` walks the fields, boxes and buttons; the mouse clicks them. `F1`
-shows every key.
+`Tab` walks the fields, the rows of boxes and the rows of buttons; inside
+a row, Left / Right moves and Space ticks a box. The mouse clicks them
+all. A field reached by Tab has its text selected: typing replaces it.
+`F1` shows every key; `mrx --cheatsheet` prints the same list.
 
 ## Placeholders
 
