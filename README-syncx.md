@@ -67,8 +67,8 @@ Colors in **act**: `→` green, `←` blue, `x` red.
 | `q` / `Ctrl+Q`     | quit at once (while a scan runs: only `Ctrl+Q`)   |
 
 `F5` asks first. Without deletes, Enter syncs. With deletes, Enter does
-nothing: press `y` or click the button. `Esc` cancels. Deletes are
-permanent.
+nothing: press `y` or click the button. `Esc` cancels. A click
+beside the box does nothing. Deletes are permanent.
 
 While a scan or a sync runs, the screen keeps drawing; `Esc` stops it.
 

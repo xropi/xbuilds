@@ -5,6 +5,16 @@
 # (--system); extra options, e.g. --prefix DIR, are handed through.
 here="$(cd -- "$(dirname -- "$0")" && pwd)"
 failed=""
+# edx's dictation records with parecord, and reading aloud plays with pacat.
+if ! command -v parecord >/dev/null || ! command -v pacat >/dev/null; then
+    echo "== sound programs for edx (pulseaudio-utils) =="
+    if [ "$(id -u)" = 0 ]; then sudo=""; else sudo="sudo"; fi
+    get="$sudo apt-get install -y pulseaudio-utils"
+    command -v apt-get >/dev/null \
+        && { $get || { $sudo apt-get update && $get; }; } \
+        || echo "edx works, but without dictation and reading aloud: they" \
+            "need parecord and pacat, and these could not be installed" >&2
+fi
 # Password-protected apps (dev-D37): a loose <app>.zip here. Only when
 # wxl_xropi is set: the password is asked once, not echoed, and tried on
 # each zip; one that does not open is skipped.

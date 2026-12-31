@@ -24,7 +24,8 @@ to type a command: one screen holds the whole workflow.
 Features
 
 - easy QUIT: ctrl+q or ctrl+d, or click the red X in the top-right corner
-- the quick menu: F2, or click the ≡ in the top-left corner
+- the menu bar: F10, or click the ≡ in the top-left corner, with every action and its key
+- two quick menus: `Ctrl+Space` for files, `Ctrl+Alt+Space` for the view
 - **F1**, or a click on *Help*, shows every key with context.
 - No more typing paths or file names, and no guessing full paths.
 - Full select / copy / paste on the command line, with the usual keys:
@@ -127,7 +128,9 @@ them since.
 ```
 
 The clock lives in the two panels' top-right corners: time on the left
-panel, date on the right.
+panel, date on the right. The machine's name takes turns with the date:
+2 seconds of the name, half a second of the date. With a tint (`machine` in
+`wxl/config.yml`), this corner has the tint's `start` color.
 
 ---
 
@@ -139,8 +142,13 @@ ccx ships four sets of defaults:
   keeps some keys for itself, and those never reach ccx. This is the
   default.
 - `x` — the author's own set, made for a Linux terminal.
-- `terminator` and `kitty` — the `x` set, moved off the keys those two
-  terminals keep for themselves.
+- `terminator` and `kitty` — for those two terminals.
+
+`x` is the base of all four. An action whose key some terminal keeps for
+itself has a second key, and both work in every set. The sheet and the menus
+show the first key that your terminal sends. ccx only guesses which keys that
+is, from the terminal's default settings: a key it does not show still works
+when it arrives.
 
 Pick one with the environment variable `WXL_DEFAULTS`. It works for every
 WXL app at once (ccx, edx, cpx, searchx, trx, hex):
@@ -150,7 +158,7 @@ export WXL_DEFAULTS=x      # Linux: put it in ~/.bashrc
 setx WXL_DEFAULTS x        # Windows: new windows get it
 ```
 
-- ccx also lets you pick a set in the F2 menu (`Keys for a terminal...`).
+- ccx also lets you pick a set in the view menu (`Ctrl+Alt+Space`, `K`).
   The pick is saved in `~/.config/wxl/state.yml` and holds for every
   WXL app. On the first run the set for the terminal it detects
   (Windows Terminal, Terminator or kitty) is saved.
@@ -164,43 +172,46 @@ setx WXL_DEFAULTS x        # Windows: new windows get it
   `--defaults`.
 - Your `config.yml` applies on top of either set.
 - The F1 sheet, `--help` and `--keys` show which set is active, and why.
+  `--keys` lists every key, also the ones your terminal may keep.
 
-The key tables below show the `x` keys. In `wt` these are different:
+The key tables below show the `x` keys. These actions have a second key:
 
-| What                                                            | `x`                                                                                      | `wt`                                           |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Parent directory / follow, from panel or console                | `Alt+Shift+Left` / `Alt+Shift+Right`                                                     | `Ctrl+Alt+Shift+Left` / `Ctrl+Alt+Shift+Right` |
-| Focus the console / back to the panels                          | `Alt+Shift+Down` / `Alt+Shift+Up`                                                        | `Ctrl+Alt+Shift+Down` / `Ctrl+Alt+Shift+Up`    |
-| Recall slot 1..4                                                | `F9` .. `F12`                                                                            | `Alt+F9` .. `Alt+F12`                          |
-| Parent directory / follow, in the panel (Total Commander)       | —                                                                                        | also `Ctrl+PgUp` / `Ctrl+PgDn`                 |
-| Show the cursor's directory on the other side (Total Commander) | `Alt+F1` / `Alt+F2`, then `Enter`                                                        | also `Ctrl+Left` / `Ctrl+Right`, at once       |
-| Cycle the sort order (Total Commander)                          | `Ctrl+Alt+S`                                                                             | also `Ctrl+F3`, `Ctrl+F4`                      |
-| Insert the full path, in the panel (Total Commander)            | `Ctrl+Alt+P`                                                                             | also `Ctrl+P`                                  |
-| Not bound in `wt` (Windows Terminal takes them)                 | `Alt+Shift+arrows`, `Ctrl+Shift+Home/End`, `Ctrl+Insert`, `Shift+Insert`, `Ctrl+Shift+8` | —                                              |
+| What                                             | First key                            | Second key                                     | The second key is for |
+| ------------------------------------------------ | ------------------------------------ | ---------------------------------------------- | --------------------- |
+| Help                                             | `F1`                                 | `Shift+F1`                                     | `terminator`          |
+| Panels off / on                                  | `Ctrl+Backspace`                     | `Ctrl+Alt+O`                                   | `terminator`          |
+| Enter a folder or run a file                     | `Shift+Enter`                        | `Alt+Enter`                                    | `terminator`          |
+| Show a result in the other panel                 | `Shift+Enter`                        | `Alt+Enter`                                    | `terminator`          |
+| Put a history entry on the line                  | `Ctrl+Enter`                         | `Alt+Enter`                                    | `terminator`          |
+| Scroll the console half a pane                   | `Ctrl+PgUp` / `Ctrl+PgDn`            | `Ctrl+Alt+PgUp` / `Ctrl+Alt+PgDn`              | `terminator`          |
+| Parent directory / follow, from panel or console | `Alt+Shift+Left` / `Alt+Shift+Right` | `Ctrl+Alt+Shift+Left` / `Ctrl+Alt+Shift+Right` | `wt`                  |
+| Focus the console / back to the panels           | `Alt+Shift+Down` / `Alt+Shift+Up`    | `Ctrl+Alt+Shift+Down` / `Ctrl+Alt+Shift+Up`    | `wt`                  |
 
-In `terminator` and `kitty` these differ from `x`:
+Only these keys differ between the sets:
 
-| What                                      | `x`                                      | `terminator`                                                | `kitty`                                               |
-| ----------------------------------------- | ---------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
-| Help                                      | `F1`                                     | `Shift+F1`                                                  | `F1`                                                  |
-| Enter a folder or run a file              | `Shift+Enter`                            | `Alt+Enter`                                                 | same as `x`                                           |
-| Count the size of every folder            | `Ctrl+Alt+Enter`, `Ctrl+Alt+Shift+Enter` | `Ctrl+Alt+Space`                                            | same as `x`                                           |
-| The big clock on / off                    | ``Ctrl+` ``                              | `Ctrl+Alt+T`                                                | same as `x`                                           |
-| Rename the marked entries (mrx)           | `Ctrl+M`                                 | `Alt+M`                                                     | same as `x`                                           |
-| Recall slot 1..4                          | `F9` .. `F12`                            | `Alt+F9` .. `Alt+F12`                                       | same as `x`                                           |
-| Scroll the console a page                 | `Ctrl+PgUp` / `Ctrl+PgDn`                | `Ctrl+Alt+PgUp` / `Ctrl+Alt+PgDn`                           | same as `x`                                           |
-| Panels off / on                           | `Ctrl+Backspace`                         | also `Ctrl+Alt+O`                                           | same as `x`                                           |
-| Go up, from the console                   | also `Shift+Backspace`                   | `Alt+Backspace` only (Shift+Backspace arrives as Backspace) | same as `x`                                           |
-| Show hidden files                         | `Ctrl+Alt+H`                             | `Ctrl+F6`                                                   | same as `x`                                           |
-| Redo on the command line                  | `Ctrl+Shift+Z`                           | `Ctrl+Y`                                                    | `Ctrl+Y`                                              |
-| Select a word (prompt, console selection) | `Ctrl+Shift+Left/Right`                  | `Ctrl+Alt+Shift+Left/Right`                                 | `Ctrl+Alt+Shift+Left/Right`                           |
-| Insert file name / full path              | also `Ctrl+Enter` / `Ctrl+Shift+Enter`   | `Ctrl+Alt+F` / `Ctrl+Alt+P` only                            | full path: `Ctrl+Alt+P` only                          |
-| Not bound                                 | —                                        | `Shift+Insert`                                              | `Shift+Insert`, `Ctrl+Shift+Home/End`, `Ctrl+Shift+8` |
+| What                                            | `x`                         | `wt`             | `terminator`, `kitty`                |
+| ----------------------------------------------- | --------------------------- | ---------------- | ------------------------------------ |
+| Redo on the command line                        | `Ctrl+Shift+Z`              | same as `x`      | also `Ctrl+Y`                        |
+| Select a word (command line, console selection) | `Ctrl+Shift+Left` / `Right` | same as `x`      | also `Ctrl+Alt+Shift+Left` / `Right` |
+| Delete a word left, in an input field           | `Ctrl+Backspace`            | same as `x`      | `terminator`: also `Alt+Backspace`   |
+| Leave a results listing                         | `Left`                      | also `Backspace` | same as `x`                          |
+
+GNOME and Xfce move the window with `Ctrl+Alt+Shift+arrows`, so that key does
+not reach ccx there.
 
 Terminator sends keys the old way, without modifier details. So a few
-keys cannot reach ccx there at all: Enter with a modifier, ``Ctrl+` `` and
-`Ctrl+M` (it arrives as Enter). The `terminator` set gives each of them
-another key, shown in the table above.
+keys cannot reach ccx there at all, such as Enter with Ctrl or Shift. The
+second keys above stand in for them; the size of every folder is in the View
+menu there.
+
+In tmux, keys such as `Ctrl+Enter` and `Shift+Enter` arrive as a plain
+`Enter` while its option `extended-keys` is off, and off is the default. ccx
+tells you so at the start, until you pick *Don't show again*. Put this line in
+`~/.tmux.conf`:
+
+```
+set -s extended-keys on
+```
 
 `Alt+Shift` and `Ctrl+Shift` also switch the keyboard layout in Windows
 when more than one input language is installed. To stop that: Settings →
@@ -215,12 +226,71 @@ Press **F1** at any time for the same list inside ccx. It shows *your*
 keys, not these, if you rebound anything. `ccx --cheatsheet` prints it as
 text.
 
+## The menu bar
+
+`F10`, `Ctrl+F9` or a click on the ≡ opens it, from a panel and from the console. It holds
+every action, also those with no key, and shows each action's key. So you can
+do everything without knowing a key.
+
+- The arrows move, `Enter` runs a row, `Esc` closes the menu.
+- An underlined letter runs its row. A row's own key works too.
+- A tick shows a setting that is on.
+- A grey row cannot run now.
+- From the console, a row for a panel acts on the linked panel.
+- Your own `panel_tools` are at the end of *Tools*.
+- Some terminals keep `F10` for their own menu: use `Ctrl+F9` there.
+- A running command gets both keys, as every key.
+
+## The quick menus
+
+Press the opening key, then one second key. If you wait, a list shows the
+second keys. Both menus open from a panel and from the console. A running
+command gets these keys itself.
+
+`Ctrl+Space`, the files menu:
+
+| Second key          | What                                                 |
+| ------------------- | ---------------------------------------------------- |
+| `Space`             | complete the word on the command line, as `Tab` does |
+| `1`-`9` `0` `-` `=` | what `F1`-`F12` do                                   |
+| `N` / `P`           | copy the names / the full paths                      |
+| `D` / `F`           | the same, with size, date, permissions and owner     |
+| `U`                 | your own commands                                    |
+| `R`                 | rename the marked entries (mrx)                      |
+| `X`                 | make executable                                      |
+| `A` / `T`           | add / take away permissions                          |
+| `O` / `G`           | set the owner / the group                            |
+| `L`                 | create a symlink                                     |
+| `S`                 | ccx as root (sudo)                                   |
+
+`Ctrl+Alt+Space`, the view menu:
+
+| Second key      | What                                                   |
+| --------------- | ------------------------------------------------------ |
+| `S`             | the next sort order; the open list stays, for one more |
+| `H`             | hidden files                                           |
+| `B`             | sizes in bytes or K/M/G                                |
+| `U`             | the drive readout's unit                               |
+| `C`             | the big clock                                          |
+| `K`             | keys for a terminal                                    |
+| `I`             | idle periods                                           |
+| `1`-`4`         | load layout slot 1-4                                   |
+| `Q` `W` `E` `R` | save to layout slot 1-4                                |
+
+The view menu's actions and multi-rename have no key of their own. To give one a
+key, set it in `keybindings`, for example `keybindings: { panel: { toggle_hidden: ctrl+alt+h, }, }`.
+In the `F1` sheet such a row shows the way through the menu.
+
+`quick_menus` in the config holds the menus: change a key, remove a row with
+`[]`, or add a row or a whole menu. `quick_menu_popup.delay_seconds` is the
+wait before the list shows.
+
 ## Focus and panels
 
 | What                                                                         | Key                                                              |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Focus the left / right panel                                                 | `Alt+1` / `Alt+2`                                                |
-| Focus the console                                                            | `Alt+3`, `Esc`, `Alt+Shift+Down`                                 |
+| Focus the left / right panel                                                 | click it, or the menu bar, *Go*                                  |
+| Focus the console                                                            | `Esc`, `Alt+Shift+Down`                                          |
 | Back to the panels                                                           | `Esc`, `Alt+Shift+Up`                                            |
 | Swap to the other panel                                                      | `Tab`; `Shift+Tab`, ``Alt+` `` or ``Alt+Shift+` `` from anywhere |
 | From an empty prompt: swap the linked panel and focus it                     | `Tab`                                                            |
@@ -228,7 +298,7 @@ text.
 | Panels off — console takes the whole screen                                  | `Ctrl+Backspace`                                                 |
 | Panels one row taller / shorter                                              | `Alt+PgDn` / `Alt+PgUp`                                          |
 | Resize by mouse                                                              | drag the panels' bottom rule                                     |
-| The big clock on / off                                                       | ``Ctrl+` ``                                                      |
+| The big clock on / off                                                       | `Ctrl+Alt+Space`, `C`                                            |
 | Quit (and `cd` the shell to the panel's directory)                           | `Ctrl+Q`, `Ctrl+D`, click the red `X` top right                  |
 
 When you switch panels, the shell follows that panel's directory. So the
@@ -239,10 +309,10 @@ disturb your typing.
 **Layout slots.** Save both panels' directories and cursors, then recall
 them — even in a ccx running in another terminal pane.
 
-| What              | Key                     |
-| ----------------- | ----------------------- |
-| Save to slot 1..4 | `Ctrl+F9` .. `Ctrl+F12` |
-| Recall slot 1..4  | `F9` .. `F12`           |
+| What              | Key                                    |
+| ----------------- | -------------------------------------- |
+| Load slot 1..4    | `Ctrl+Alt+Space`, then `1` .. `4`      |
+| Save to slot 1..4 | `Ctrl+Alt+Space`, then `Q` `W` `E` `R` |
 
 ## Moving around
 
@@ -257,23 +327,64 @@ them — even in a ccx running in another terminal pane.
 | Go up, from the console                                             | `Shift+Backspace`; `Alt+Backspace` at an empty prompt  |
 | Move / go up / enter, from an empty prompt; focus goes to the panel | `Up` / `Down` / `Left` / `Right`                       |
 | Open: run a program, else the system's program for the file         | `Enter`                                                |
-| Jump to a name by typing                                            | `Alt+<letter>`, then plain letters                     |
+| Jump to a name by typing                                            | `Alt+<letter or digit>`, then plain letters            |
 | Reload both panels                                                  | `Ctrl+R`                                               |
-| Show / hide dotfiles                                                | `Ctrl+Alt+H`                                           |
-| Cycle sort (name / ext / size / date)                               | `Ctrl+Alt+S`                                           |
-| Cycle the free-space unit, both panels                              | `Ctrl+Alt+U`                                           |
-| Sizes as exact bytes / as K, M, G                                   | `Ctrl+B`                                               |
+| Show / hide dotfiles                                                | `Ctrl+Alt+Space`, `H`                                  |
+| Cycle sort (name / ext / size / date)                               | `Ctrl+Alt+Space`, `S`                                  |
+| Cycle the free-space unit, both panels                              | `Ctrl+Alt+Space`, `U`                                  |
+| Sizes as exact bytes / as K, M, G                                   | `Ctrl+Alt+Space`, `B`                                  |
+
+**In a git repo** a coloured letter before each name shows its status:
+
+- `M`: modified
+- `A`: added
+- `?`: untracked
+- `U`: conflict
+- `I`: ignored
+
+A folder shows the strongest status inside it. Ignored files inside do not
+count for that. A line over the listing shows
+the repo, the branch, commits ahead and behind, and how many files of the
+whole repo have each status. The branch is green. One word gives the state of
+the repo: `clean` (green), `dirty` (red), `untracked` (blue: only untracked
+files) or `conflict` (purple). `D` there counts the deleted files. The line
+needs a panel with at least 4 rows for the listing. Local panels only.
+
+A folder that is a git repo shows its state in the colour of its name, before
+you enter it: green is clean, red is dirty, purple is a conflict. Orange is a
+repo with only untracked files, or one that git has not answered for.
 
 **Jumping to a name needs Alt.** A plain letter in a panel goes to the
 shell instead: focus moves to the console and the letter starts a command
 line there.
 
-`Alt+<letter>` starts the jump. After that the jump is running, so plain
-letters keep extending it — you only need Alt for the first one. Backspace
-edits the pattern. A letter that matches nothing is still added, and the
-cursor stays where it last matched, so you can backspace out of a typo
-without starting over. `Esc`, or any panel key that does something else,
-ends the jump.
+`Alt+<letter>` starts the jump and opens a list of the matching names. After
+that plain letters narrow the list — you only need Alt for the first one.
+The panel's cursor follows the selected row.
+
+The coloured stripe shows how a name matches:
+
+- blue: it starts with the pattern
+- green: it contains the pattern
+- purple: it has the letters in this order, with gaps (`cpn` finds
+  `ccx_panel.py`); darker means more gaps. This starts at three letters.
+
+The list has the panel's order. The best match is selected first: blue
+before green before purple, then the nearest one from the cursor on.
+
+| Key in the list              | What it does                                      |
+| ---------------------------- | ------------------------------------------------- |
+| `Up` / `Down`, `PgUp`/`PgDn` | choose a row                                      |
+| `Tab`                        | the next row of the best colour                   |
+| `Enter`                      | close the list, the cursor stays                  |
+| `Shift+Enter`                | close the list and open the entry                 |
+| `Esc`                        | close the list, the cursor goes back              |
+| `Backspace`                  | delete a letter; on the last one, the same as Esc |
+
+Any other panel key, such as `F5` or `Right`, closes the list and acts on the
+entry. In Terminator, `Alt+Enter` stands in for `Shift+Enter`. A click
+selects a row, and a click on the selected row closes the list. A letter
+that matches nothing is still added, so you can backspace out of a typo.
 
 ## Marking files
 
@@ -318,11 +429,12 @@ When a file already exists at the destination, ccx asks — per file, never
 once for a whole tree. Press the letter in brackets; a capital letter means
 "all of them". `Enter` takes the default answer.
 
-On Linux, when a copy, move or delete fails with a permission error, the
-question also offers `u` (retry as root with sudo) and `U` (sudo all). If
-sudo needs your password, ccx leaves the screen for a moment and sudo asks
-for it; ccx never sees it. With `U`, each later file is still tried as you
-first, and only a permission error retries it as root.
+On Linux, when a copy, move, delete or a change of permissions or owner
+fails with a permission error, the question also offers `u` (retry as root
+with sudo) and `U` (sudo all). If sudo needs your password, ccx leaves the
+screen for a moment and sudo asks for it; ccx never sees it. With `U`, each
+later file is still tried as you first, and only a permission error retries
+it as root.
 
 A prompt that asks for a name or a path (`F5`, `F6`, `F7`, rename, …)
 opens in a box. Under the text it lists your past answers, newest first:
@@ -343,14 +455,14 @@ own directory.
 These launch other programs. The commands are in the config, so you can
 point them at your own tools.
 
-| What                                | Key              | Runs by default |
-| ----------------------------------- | ---------------- | --------------- |
-| View the file                       | `F3`             | `edx --viewer`  |
-| Edit the file                       | `F4`             | `edx`           |
-| Search below this directory         | `Ctrl+F` (panel) | `searchx`       |
-| Compare two files                   | `Shift+F2`       | `cpx`           |
-| Compare and sync the two panel dirs | `Shift+F3`       | `syncx`         |
-| Rename the marked entries at once   | `Ctrl+M`         | `mrx`           |
+| What                                | Key               | Runs by default |
+| ----------------------------------- | ----------------- | --------------- |
+| View the file                       | `F3`              | `edx --viewer`  |
+| Edit the file                       | `F4`              | `edx`           |
+| Search below this directory         | `Ctrl+F` (panel)  | `searchx`       |
+| Compare two files                   | `Shift+F2`        | `cpx`           |
+| Compare and sync the two panel dirs | `Shift+F3`        | `syncx`         |
+| Rename the marked entries at once   | `Ctrl+Space`, `R` | `mrx`           |
 
 `Shift+F2` picks the pair itself: the two marked files, or the entry under the
 cursor against the other panel's file with the same name.
@@ -358,10 +470,9 @@ cursor against the other panel's file with the same name.
 `Shift+F3` opens syncx on the left and the right panel's directories, like
 Total Commander's "Synchronize dirs". Both panels must be local directories.
 
-`Ctrl+M` opens mrx on the marked entries (or the one under the cursor), like
+`Ctrl+Space`, `R` opens mrx on the marked entries (or the one under the cursor), like
 Total Commander's Multi-Rename Tool; the panel shows the new names when it
-closes. Ctrl+M needs a terminal with the kitty or win32 key protocol; in the
-Terminator keys it is `Alt+M`.
+closes.
 
 A search fills the panel with its hits ("panelized"). Then:
 
@@ -373,12 +484,12 @@ A search fills the panel with its hits ("panelized"). Then:
 
 ## Remote panels and archives
 
-| What                                        | Key                           |
-| ------------------------------------------- | ----------------------------- |
-| Connect the left / right panel (ssh or FTP) | `Ctrl+F1` / `Ctrl+F2`         |
-| Disconnect it                               | `Ctrl+Alt+F1` / `Ctrl+Alt+F2` |
-| Enter an archive like a directory           | `Right`, `Enter`              |
-| Leave it                                    | `Left`, `Backspace`           |
+| What                                        | Key                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------- |
+| Connect the left / right panel (ssh or FTP) | `Ctrl+F1` / `Ctrl+F2`                                             |
+| Disconnect it                               | `Ctrl+Alt+F1` / `Ctrl+Alt+F2`, or `Alt+Shift+F1` / `Alt+Shift+F2` |
+| Enter an archive like a directory           | `Right`, `Enter`                                                  |
+| Leave it                                    | `Left`, `Backspace`                                               |
 
 The connect box is a field: type a host, or pick one from the list under
 it. The ssh hosts come from `~/.ssh/config` — names only, so ssh still
@@ -466,24 +577,26 @@ when you start typing on an empty command line. Then `Enter` runs what you
 typed, as usual; it takes an entry from the list only after you have moved
 the selection with `Up`/`Down`.
 
-`Ctrl+Space` (or `Ctrl+8`, `Ctrl+Shift+8`) in the list puts a wildcard on
-the line, shown as a purple `*`.
-It stands for any text: `e*ho` finds `echo`. A line with a wildcard is a
-search, so `Enter` does not run it — pick an entry, or delete the `*`.
-Copying it gives a plain `*`.
+The list finds the same as the jump in a panel: entries that start
+with what you typed, contain it, or have its letters in order with gaps.
+The stripe on the left has the same colours, and the matched letters are
+underlined. The newest entry of the best colour is selected first. With a
+`*` there is no match with gaps.
 
-A `*` you type yourself is a wildcard for the search too, and is shown
-purple as well. It still runs as a normal `*` (`ls *.py` works). Type `\*`
-to search for a real star.
+A `*` on the line stands for any text in the search: `e*ho` finds `echo`.
+It is shown purple, and still runs as a normal `*` (`ls *.py` works). Type
+`\*` to search for a real star.
 
 `Tab` on a typed line completes the file name under the cursor — ccx does it,
-bash never sees the key. The word is matched from its start, and a wildcard
+bash never sees the key. Names match as in the history list, with the same
+stripe and underlined letters, and the best matches are on top. A `*`
 stands for any text: with `report_q1_final`, `report_q2_final` and
 `report_q3_draft` in the folder, `rep*fin` + `Tab` leaves only the two
-`final` ones. One match replaces the word at once. Several open a second
+`final` ones. If only one name matches, or only one starts with the word,
+it replaces the word at once. Otherwise several matches open a second
 list, on a blue plate, next to the word; typing narrows it, `Up`/`Down` walk
 it, `Enter` or `Tab` puts the selected name in place of the word, `Esc`
-closes it. `Ctrl+Space` types the wildcard here too. Only one of the two
+closes it. Only one of the two
 lists is open at a time. On an empty line `Tab` switches to the other panel and focuses it.
 
 On the first word of a command — or after `|`, `;`, `&&`, `sudo` — `Tab`
@@ -493,6 +606,14 @@ colour: aliases orange, functions violet, builtins yellow, programs and
 folders in the panel's own colours, files in the list's plain colour. Functions starting with `_` show only when
 you type the `_`. This needs bash with ccx's shell integration;
 elsewhere `Tab` lists file names.
+
+In a git repo, `Tab` also lists the branches that match the word, wherever it
+stands on the line: local ones green, remote ones red. `fea` + `Tab` finds
+`feature/login`. While a branch matches, a file or a command is not put in
+at once; the list opens. With nothing typed yet, the branches show only after
+a git command. After `checkout` and `switch`, a branch that exists only on
+the remote is also listed without the remote's name (`x` for `origin/x`), so
+git makes the local branch for it.
 
 `Ctrl+F` in the console opens a find box on its bottom row. Every match in
 the console and its scrollback lights up; case does not matter. Each key you
@@ -526,24 +647,28 @@ you walked the list; `Del` then deletes it from the history. The next
 | Copy marked paths / names from a panel     | `Ctrl+C` / `Ctrl+Alt+C`                     |
 | Cut them, so a paste moves                 | `Ctrl+X`                                    |
 | Paste into this panel's directory          | `Ctrl+V`                                    |
-| Quick menu                                 | `F2`                                        |
+| Copy names / paths, with details too       | `Ctrl+Space`, then `N` `P` `D` `F`          |
 
 A selection lights up its other occurrences in the console. Green is the
 same case, olive another case; the brighter plate is a whole word, the
 darker one part of a longer word. The colours are `echo`,
 `echo_othercase`, `echo_part` and `echo_othercase_part` in `colors`.
 
-The quick menu copies the marked entries (or the one under the cursor) as
-text, in the panel's order: names, full paths, names with details, or full
-paths with details. Details are size, date, permissions and owner:group, in aligned
-columns; sizes are right-aligned with grouped digits, as in the panel.
-Its sort-order item shows the order; picking it steps to the next one
-and keeps the menu open. `Keys for a terminal...` lists the sets of keys
-(`x`, `wt`, `terminator`, `kitty`), marks the one saved and the one in
-use, and switches to the one you pick at once. Pick an item with its key, or with the arrows
-and `Enter`. `quick_menu.items` in the config lists what the menu shows.
+The copy rows of the files menu take the marked entries (or the one under the
+cursor) as text, in the panel's order: names, full paths, names with details,
+or full paths with details. Details are size, date, permissions and
+owner:group, in aligned columns; sizes are right-aligned with grouped digits,
+as in the panel.
 
-`Idle periods...` lists when you were away in the last 48 hours, newest
+`Keys for a terminal…` in the view menu lists the sets of keys (`x`, `wt`,
+`terminator`, `kitty`), marks the one saved and the one in use, and switches
+to the one you pick at once.
+
+`ccx as root (sudo)…` starts a second ccx as root, in the panel's
+folder. sudo asks for your password. This ccx is red, and so are the
+tools you start from it. Quit it to come back to your own ccx.
+
+`Idle periods…` lists when you were away in the last 48 hours, newest
 first: start, end and length on each row. `idle_minutes` (default 5) with
 no key and no mouse click, drag or wheel in any ccx is an idle period.
 Plain mouse moves are not seen. Time with no ccx running never counts.
@@ -557,7 +682,7 @@ every ccx.
 execute permission for everyone who may read them: `0640` becomes
 `0750`. Folders are skipped. Not on Windows, where the extension decides.
 
-`Add permissions...` and `Remove permissions...` open a box of rwx
+`Add permissions…` and `Remove permissions…` open a box of rwx
 ticks for owner, group and others. Space ticks, Enter runs, Esc closes.
 They act on the marked entries, or the one under the cursor.
 `Recursive` is ticked each time the box opens: the change then reaches
@@ -565,7 +690,23 @@ everything inside a folder too. A symlink inside a folder is not
 followed. Exec changes files only: a folder keeps its x, which
 means "may enter". Not on Windows.
 
-`User commands...` lists your own commands from `user_menu.items` in the
+`Set the owner…` changes the owner of the marked entries, or the one
+under the cursor, and of everything inside a folder. It asks for the user
+and offers your own name; you can type another name or a user number. The
+group stays. A symlink changes itself, not the file it points at. Files of
+another user need root: ccx tries as you first, then asks, and `U` (sudo
+all) does the rest as root. Local disk only, not on Windows.
+
+`Set the group…` does the same for the group, and the owner stays. It
+offers your own main group. Without root you can only set a group you are
+in, and only on your own files.
+
+`Create symlink…` makes a symlink in the other panel's folder, to the
+marked entry or the one under the cursor. It asks for the link's name and
+offers the entry's own. Several marked entries keep their names; ccx only
+asks yes or no. Local disk only. It is the same as `Ctrl+Alt+Shift+F5`.
+
+`User commands…` lists your own commands from `user_menu.items` in the
 config. ccx ships none. Each one runs on the marked entries, or on the
 entry under the cursor; `{paths}` in the command becomes all of them,
 each quoted. `{other_paths}` is the same from the other panel. The marks
@@ -611,9 +752,10 @@ Settings for every WXL app at once go in `~/.config/wxl/config.yml`.
 It sits under each app's own `config.yml`: a key there applies to every
 WXL app, and an app's own file still wins for that app. Beside it,
 `example-config.yml` lists the settings all the apps share, with a
-comment on each key: the typing flash (`type_flash`) and the key demo
-(`demo_keys`). It is rewritten on every start and never read, so copy
-the lines you want into `wxl/config.yml`:
+comment on each key: the machine's name and tint (`machine`), the typing
+flash (`type_flash`) and the key demo (`demo_keys`). It is rewritten on
+every start and never read, so copy the lines you want into
+`wxl/config.yml`:
 
 ```yaml
 {
@@ -621,6 +763,34 @@ the lines you want into `wxl/config.yml`:
     type_flash: { color: "#ffaf00", fade_seconds: 2.0, },
 }
 ```
+
+To tell your machines apart, give each one a tint in its `wxl/config.yml`.
+Every WXL app then mixes it into its plain backgrounds. Cursors,
+selections and status rows keep their colours.
+
+```yaml
+{
+    machine: {
+        name: "",       # empty: the hostname
+        tint: {
+            enabled_bool: 1,        # it ships as 0: no tint
+            # one of: horizontal | vertical | tlbr | trbl
+            direction: tlbr,
+            start: { color: "#ff4040", strength: 0.25, },
+            end: { color: "#4060ff", strength: 0.10, },
+        },
+    },
+}
+```
+
+- `direction` goes from `start` to `end`: left to right, top to bottom,
+  top left to bottom right (`tlbr`), top right to bottom left (`trbl`).
+- `strength` is how much of the color is mixed in, from 0 (none) to 1.
+- The same `start` and `end` give one flat tint.
+
+A WXL app that runs as root is red instead. The `sudo` block sets that
+tint, with the same keys as `machine`; `sudo: { tint: { enabled_bool: 0, }, }`
+turns it off. With `sudo`, the apps use your config files, not root's.
 
 If ccx cannot use your `config.yml` (broken YAML, a bad value, an unknown
 key), it starts on the shipped defaults and shows what was wrong in a box
@@ -642,11 +812,15 @@ Some settings worth knowing:
 | Setting                                 | Default                   | What it does                                                                                |
 | --------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------- |
 | `show_hidden_bool`                      | `1`                       | show dotfiles                                                                               |
+| `git_status_bool`                       | `1`                       | in a git repo, show each entry's git status and the repo's line; colour the repo folders    |
+| `git_line_bool`                         | `1`                       | `0` = no repo line over the listing, only the letters                                       |
 | `theme`                                 | `dark`                    | `dark`, `light`, or a file in `themes/`                                                     |
 | `splash_bool`                           | `1`                       | the startup animation                                                                       |
 | `left_start_cwd`, `right_start_cwd`     | `auto`                    | where each panel opens, see below                                                           |
 | `sort_order`                            | `name`                    | `name`, `ext`, `size`, `mtime`                                                              |
 | `panel_typing`                          | `console`                 | plain typing in a panel goes to the shell; `jump` makes it jump to a name                   |
+| `jump_match`                            | all three                 | what a jump, the history and `Tab` find: `prefix`, `substring`, `fuzzy`; `[]` = all         |
+| `jump_fuzzy_min`                        | `3`                       | fuzzy matching starts at this many typed letters                                            |
 | `layout.chrome`                         | `minimal`                 | `full` draws a full box around each panel                                                   |
 | `layout.panel_height_percent`           | `25`                      | how much of the screen the panels take                                                      |
 | `console_dim_amount`                    | `0.4`                     | how far the console fades while a panel has focus; `0.0` = off                              |
@@ -661,17 +835,20 @@ Some settings worth knowing:
 | `console_find_flash_fade_seconds`       | `0.6`                     | how long they then take to fade to the match colour                                         |
 | `console_find_history_size`             | `20`                      | how many past find texts are kept                                                           |
 | `prompt_history_size`                   | `20`                      | how many past answers each prompt list keeps                                                |
+| `prompt_history_rows`                   | `8`                       | how many past answers a prompt list shows at once; the list scrolls                         |
 | `panel_denied_flash_hold_seconds`       | `0.15`                    | how long a panel stays fully red after `Enter` on a folder ccx cannot read                  |
 | `panel_denied_flash_fade_seconds`       | `0.5`                     | how long the red then takes to fade                                                         |
 | `sound_bool`                            | `1`                       | `0` = no sound when a folder cannot be entered                                              |
 | `sound_denied`                          | `Windows Exclamation.wav` | the sound then; a bare name is in Windows' `Media` folder                                   |
 | `console_follow_focus_bool`             | `1`                       | the shell follows the focused panel                                                         |
-| `swap_escape`                           | `ctrl+o`                  | key that pulls ccx back over a running command                                              |
+| `swap_escape`                           | `ctrl+o`                  | key that pulls ccx back over a running command; empty turns it off                          |
 | `clock_time_format`                     | `HH:MM:SS`                | left panel's clock; empty turns it off                                                      |
 | `clock_date_format`                     | `YYYY-MM-DD`              | right panel's clock; empty turns it off                                                     |
+| `machine_badge_seconds`                 | `2`                       | how long the machine's name shows in the date's place; `0` = never                          |
+| `machine_date_seconds`                  | `0.5`                     | how long the date then shows; `0` = only the name                                           |
 | `panel_tools`                           | see above                 | what Shift+F2 / F3 / F4 / Ctrl+F run                                                        |
-| `user_menu`                             | empty                     | your own commands under F2's `User commands...`                                             |
-| `idle_minutes`                          | `5`                       | minutes with no key or mouse input that make an idle period (F2's `Idle periods...`)        |
+| `user_menu`                             | empty                     | your own commands (`Ctrl+Space`, `U`)                                                       |
+| `idle_minutes`                          | `5`                       | minutes with no key or mouse input that make an idle period (`Ctrl+Alt+Space`, `I`)         |
 | `idle_count_unfocused_bool`             | `1`                       | time in another window counts as idle; `0` = losing focus ends a period                     |
 
 `left_start_cwd` / `right_start_cwd`: `auto` opens the last session's

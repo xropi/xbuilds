@@ -78,7 +78,24 @@ requires:
 
 Those licences govern those components. They grant no rights in the rest of the
 Software, and none of them requires that the Software be modifiable or
-redistributable. No copyleft-licensed component is included in any WXL release.
+redistributable. No copyleft-licensed component is included in any WXL release,
+with two exceptions. The dictation helper for Linux includes libgomp, the OpenMP
+library of GCC, under the GNU General Public License 3 with the GCC Runtime
+Library Exception. That exception permits its use in proprietary programs, and
+the licence of libgomp does not extend to the rest of the Software. The
+dictation helper and the voice helper also include Eigen, unmodified, under the
+Mozilla Public License 2.0; its source code is available at
+https://gitlab.com/libeigen/eigen.
+
+The dictation helper also includes Intel libraries (oneMKL, and on Windows the
+OpenMP runtime), which Intel licenses for free redistribution but not for
+reverse engineering.
+
+The voice of reading aloud, the model Supertonic 3 by Supertone Inc., is no part
+of a WXL release. The program downloads it from a third party when the user
+agrees. It is licensed under the BigScience Open RAIL-M License, whose use
+restrictions (its Attachment A) bind everybody who uses the voice. The voice
+helper's folder "licenses" has the full text.
 
 7. GOVERNING LAW
 

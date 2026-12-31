@@ -8,9 +8,8 @@ mrx FILE...
 mrx --list FILE        # the paths in FILE, one per line
 ```
 
-From ccx: mark the files and press `Ctrl+M`. Ctrl+M needs a terminal with
-the kitty or win32 key protocol (kitty, Windows Terminal); in Terminator
-it is `Alt+M`. When mrx closes, ccx shows the new names.
+From ccx: mark the files and press `Ctrl+Space`, then `R`. When mrx closes,
+ccx shows the new names.
 
 ## The dialog
 
